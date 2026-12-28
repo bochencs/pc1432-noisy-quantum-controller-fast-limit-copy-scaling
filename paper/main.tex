@@ -1,0 +1,883 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdfsuppressptexinfo=-1
+\pdftrailerid{}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks,pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}]{hyperref}
+\title{Exact Fast-Control Coefficient and Critical Copy-Number Scaling for Equally Noisy Quantum Controllers}
+\author{Bo Chen\\University of Hong Kong}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We advance and solve the open fast-control coefficient and critical copy-number scaling questions of OpenPhysics Commons problem PC-1432 beyond accepted Grade B submission \#8998. Under a total operator-norm cap $g$ on arbitrary multi-body controls over a system and $K$ equally noisy thermal copies at fixed horizon $T > 0$, we prove a strictly positive fixed-budget error floor whenever a jump exits the ground state, establish the exact fast-control thermal-qubit first-order error coefficient $3\pi b / (16g)$ (matching the ideal-memory limit using logarithmically many warm noisy copies via a high-likelihood error-correcting loading protocol), prove the critical copy-number theorem showing that the negative log-error scales asymptotically as $\min(K R(T), \log g)$ when jump operators generate the full matrix algebra, and establish strict improvements over the static Gibbs compression exponent together with an exact static criterion. Determining the exact value of the fixed-budget error plateau remains open.
+\end{abstract}
+\tableofcontents
+\newpage
+\section{PC1432. The fast-control coefficient with equally noisy thermal copies}
+
+\subsection{1. Resources and conclusion}
+
+Fix a \(d\)-level plant, \(d\ge2\), with a specified ground vector \(o\). Put \(P=|o\rangle\langle o|\), \(Q=I-P\), also tensored with identities when needed. Use \(K\) identical helpers. All \(K+1\) sites start in the product of the same faithful nonuniform Gibbs state \(\tau\), with \(\tau o=\tau_0o\). Each has the same fixed local Lindblad generator
+\begin{equation*}
+ \mathcal{L}=-i[H_0,\cdot]+\sum_{\alpha}\mathcal{D}[L_\alpha],
+ \qquad \mathcal{D}[L]\rho=L\rho L^*-\{L^*L,\rho\}/2,
+ \qquad \mathcal{L}\tau=0 .
+\end{equation*}
+The baths are independent and always present. Include the bare drift in \(H_0\), or use a common rotating frame when the dissipator is covariant. Apart from these fixed terms the only control is a predetermined measurable Hermitian drive on the entire register, of operator norm at most \(g\) at every time. Arbitrary many-body terms are allowed. This cap includes all auxiliary gates. No clean inputs, measurements, resets or instantaneous pulses are available. Write \(\epsilon_K(g,T)\) for the infimum of the terminal plant probability of \(Q\), at fixed \(T>0\).
+
+Use fixed time units, natural logarithms and
+\begin{equation*}
+ \ell=\sum_\alpha\|L_\alpha\|^2,\qquad
+ B=\sum_\alpha\|Q L_\alpha o\|^2,\qquad
+ D=D(I/d\,\|\,\tau)=-\log d-d^{-1}\operatorname{tr}\log\tau>0 .
+\end{equation*}
+For every \(c>1/D\) the following limit is uniform over \(K\ge c\log g\).
+\begin{equation*}
+             g\epsilon_K(g,T)\longrightarrow C_\mathcal{L}.            \tag{G1}
+\end{equation*}
+The lower estimate holds at arbitrary \(K\). Sections 2--3 give a finite-dimensional approximation to \(C_\mathcal{L}\) to any accuracy, independent of the number of physical helpers. In particular
+\begin{equation*}
+ \frac{B^2}{8\ell}\le C_\mathcal{L}\le\frac{\pi B}{4}
+\end{equation*}
+with the left fraction zero at \(\ell=0\). For the thermal qubit of \#8998 with upward rate \(b=\Gamma p\), and more generally the star transitions in §6,
+\begin{equation*}
+                         C_\mathcal{L}=\frac{3\pi b}{16}.               \tag{G2}
+\end{equation*}
+This recovers the numerical coefficient of the ideal-memory protocol in PC6974 \#6605, now with an optimality proof in the equal-bath model. The equivalence to a finite variational problem for arbitrary local generators and the use of a logarithmic number of warm noisy sites are central to (G1).
+
+\subsection{2. A problem on a fixed time interval}
+
+Use backward, rescaled time \(u=g(T-t)\). In an auxiliary space of arbitrary finite dimension \(m\), let \(V(0)=I\) and let \(V(u)\) be a unitary path of operator speed at most one. Equivalently \(V'=-iH(u)V\) with \(\|H(u)\|\le1\) almost everywhere. Fix \(z=o\otimes e_1\), \(\psi(u)=V(u)z\), \(P(u)=V(u)PV(u)^*\). Optimize
+\begin{equation*}
+ F(u)=\sum_\alpha\|(I-P(u))L_\alpha\psi(u)\|^2,\qquad
+ C_R=\inf_{m,V}\int_0^R F(u)\,du .                              \tag{G3}
+\end{equation*}
+The ancilla in this auxiliary optimization is only a variational parameter. Section 5 constructs the corresponding physical control.
+
+The function \(F\) lies in \([0,\ell]\), has Lipschitz constant \(4\ell\) by writing the amplitudes as \(QV^*L_\alpha Vz\), and starts at \(B\). Thus the limiting cost is at least the triangular area \(B^2/(8\ell)\). For the upper bound keep \(z\) fixed. Rotate a set of unused orthonormal ground vectors onto an orthonormal basis of \(Q(\mathbb C^d\otimes e_1)\) at speed one, simultaneously in orthogonal planes. Then \(F(u)=B\cos^2u\) through \(u=\pi/2\) and vanishes thereafter. Consequently \(C_R\) is nondecreasing and bounded by \(\pi B/4\) and defines \(C_\mathcal{L}=\sup_R C_R\).
+
+For any path of cost \(J\) on \([0,R]\) take \(s\le R\) with \(F(s)\le J/R\). Enlarge the memory by \(dm\) new labels, extending the old path by the identity. At time \(s\) rotate unused ground vectors onto an orthonormal basis of the old complement \(I-P(s)\) in the old joint space. Take the rotation on the left of \(V(s)\). It fixes \(\psi(s)\). On the added interval \(F(s+v)=F(s)\cos^2 v\). At its end \(S=s+\pi/2\) the transported ground space contains the \textbf{whole} old joint space, and the anchor still lies there. Keeping the path constant now costs zero. This extension gives the rightmost estimate below. In fact,
+\begin{equation*}
+ C_R\le C_\mathcal{L}\le \frac{C_R}{1-e^{-4R/\pi}}\le (1+\pi/(4R))C_R .                        \tag{G4}
+\end{equation*}
+For the sharper estimate apply the same extension at each possible cut \(s\). Write \(A(s)=\int_0^s F(u)\,du\). Then \(C_\mathcal{L}\le A(s)+\pi A'(s)/4\). Integrating with factor \(e^{4s/\pi}\) gives \(A(R)\ge(1-e^{-4R/\pi})C_\mathcal{L}\), and we take the infimum. The whole-space inclusion will protect noisy preparation before the final drive.
+
+\subsection{3. Dimension and computability}
+
+Let \(r\) be the number of \(L_\alpha\). Divide \([0,R]\) into \(n\) equal cells of length \(\Delta=R/n\le1\). Replace the integral by its left rectangular sum with absolute error at most \(2\ell R\Delta\). At node \(u_j\) write \(V_j=V(u_j)\). Retain the vectors
+\begin{equation*}
+ z,\quad V_j z,\quad v_{j\alpha}=V_j^*L_\alpha V_j z,\quad
+ V_l v_{j\alpha}\quad (0\le j,l\le n).
+\end{equation*}
+Let \(\mathcal{H}\) be the joint space obtained by taking all \(d\) plant coordinates of these vectors as the spanning list for the auxiliary factor. Its auxiliary dimension is at most
+\begin{equation*}
+                d\big(2+n+r(n+1)(n+2)\big).                      \tag{G5}
+\end{equation*}
+This space is invariant under plant matrices. We compress the successive increments \(U=V_{l+1}V_l^*\). All eigenangles of \(U\) have absolute value at most \(\Delta\), by applying the length bound on the real unit sphere to each eigenvector. Write \(U=(I-iG)(I+iG)^{-1}\) with \(G=G^*\), \(\|G\|\le\tan(\Delta/2)\). Replace \(G\) by its compression to \(\mathcal{H}\). Whenever \(x,y=Ux\) both lie in \(\mathcal{H}\), the identity \(G(x+y)=i(y-x)\) remains true after compression. Hence the new increment takes \(x\) to \(y\) exactly. Its principal-angle interpolation has speed at most one. Induction on \(l\) preserves all \(V_l z,V_l v_{j\alpha}\). In particular the adjoints at \(j\) recover \(v_{j\alpha}\) exactly. All sampled costs are unchanged.
+
+Conversely any such sequence of increments interpolates to an admissible path. The minimum sampled cost in dimension (G5) therefore approximates \(C_R\) to \(2\ell R\Delta\). With computable data this is an effective compact optimization. For example write the increments as \(\exp(-i\Delta H_j)\) with \(H_j\) Hermitian contractions. An operator net of mesh \(\eta\) in each \(H_j\) costs at most \(4\ell R^2\eta\) in the sampled sum, by telescoping. One may round entries on a fine rational mesh, retain matrices bounded by \(1\) plus a rational rounding allowance, and divide by that enlarged bound. Positive semidefiniteness for these rational matrices can be tested by principal minors. Matrix exponentials have direct convergent series bounds. This construction and (G4) give an arbitrary-precision procedure without first fixing a physical controller size.
+
+\subsection{4. Lower bound with unrestricted helper noise}
+
+Fix \(R\) and take \(gT\ge R\). On the last \(R/g\) interval grant arbitrary joint initial states and even free helper operations. For a lower bound we can drop all helper noise if we also allow arbitrary finite memory dimension and arbitrary initial states.
+
+Here are details of that relaxation. At each fixed physical size split the evolution into drive plus plant generator on short intervals, interlaced with the helper bath channels. The splitting converges for bounded measurable drives. On each cell both products agree through the integrated first order and the sum of the second-order errors tends to zero. The constants here may depend on physical size. Dilate each helper channel using a fresh finite register and a helper-only unitary. Commute these unitaries forward to the terminal time, conjugating the subsequent drives. They preserve their norms and commute with the plant generator and the terminal test. Purify the initial state on one more idle register. This reduces the estimate to finite unitary controls with the same plant generator. All subsequent bounds are independent of the enlarged dimension, so the splitting limit preserves them.
+
+For a pure initial state let \(y\) be its terminal vector with the local plant generator omitted. Write \(x=\|Qy\|^2\) and denote by \(V(u)\) the omitted-noise backward propagator from the terminal time. The true terminal excitation, in this relaxed model, has the expansion
+\begin{equation*}
+ x+\frac1g\int_0^R
+ \operatorname{tr}\big[(I-P(u))\mathcal{L}(|V(u)y\rangle\langle V(u)y|)\big]\,du
+       +O((MR/g)^2 e^{MR/g}),\qquad M=2(\|H_0\|+\ell).            \tag{G6}
+\end{equation*}
+Here \(M\) bounds the induced trace norm on every amplification. The remainder follows from the interaction-picture Dyson series. If \(x<1\), take \(z=Py/\sqrt{1-x}\) after a fixed auxiliary basis change. For \(x=1\) any unit ground vector will do. Replacing \(y\) by \(z\) under the integral costs at most \(2MR\sqrt x\) before division by \(g\). For \(z\) the Hamiltonian and both negative anticommutator terms vanish in that trace, leaving exactly \(F(u)\). Now \(gx-2MR\sqrt x\ge-(MR)^2/g\). Thus
+\begin{equation*}
+             g\epsilon_K(g,T)\ge C_R-O((MR)^2 e^{MR/g}/g)        \tag{G7}
+\end{equation*}
+uniformly in \(K\). First take \(g\) large and then \(R\) large.
+
+\subsection{5. Realization with hot copies and no interruptions of their baths}
+
+Fix an extended path from §2 with old memory dimension \(m\), total memory dimension \(m'\), endpoint \(S\), and transported ground space containing the old joint space. We realize the reversed path during the last \(S/g\) units. Its input should be \(\psi(S)\). The physical preparation has two distinct requirements. The ideal input needs probability tending to one. Inputs outside the old joint space must have probability \(o(1/g)\). The second condition concerns only the auxiliary label.
+
+\subsubsection{5.1. A fixed code with a passive action on errors}
+
+Within a single block of \(m_0\) physical helpers take \(m'\) orthonormal code vectors \(v_l\) such that
+\begin{equation*}
+ \langle E v_l,Fv_j\rangle=\delta_{lj}\,c(E,F)                     \tag{G8}
+\end{equation*}
+for the identity and all operators acting at a single site, also on different sites for \(E,F\). All dimensions here are fixed while \(g\) grows. To see existence, use the two-dimensional subspace of two basis levels per site. For one logical bit take the two nine-site vectors
+\begin{equation*}
+              ((|000\rangle\pm|111\rangle)/\sqrt2)^{\otimes3}.
+\end{equation*}
+Any operator on at most two sites leaves a triple untouched, so the cross element vanishes. The two expectations agree because the sign is invisible on proper subcollections of each triple. This remains true with matrix elements through any higher physical levels. Take tensor products for as many logical bits as needed and keep \(m'\) labels. This is the usual Shor nine-qubit code, used here only through (G8).
+
+Choose a fixed integer \(k\ge3\) so large that \(c(1-1/k)D>1\). Use \(k\) independent blocks. In their tensor product let \(\mathcal{E}_1\) be the span of vectors with \textbf{at least two} blocks equal to \(v_1\), with all remaining blocks arbitrary. Its dimension is at most \(\binom{k}{2}d^{(k-2)m_0}\). Increase \(m_0\) if necessary so that \(m'\binom{k}{2}\le d^{2m_0}\), by padding each inner vector with identical extra sites.
+
+For each other label \(l\) start with the span of vectors having at least \(k-1\) blocks equal to \(v_l\). These spaces and \(\mathcal{E}_1\) are mutually orthogonal. The prescribed sets of positions overlap in at least one block, where the labels are orthogonal. Each has dimension at most \(\dim\mathcal{E}_1\) by relabeling. Fill out each of the other spaces orthogonally to this dimension, using the dimension bound above. Call them \(\mathcal{E}_l\). The clean vectors \(w_l=v_l^{\otimes k}\) obey (G8) for errors on the combined register. For errors in distinct blocks use the product and the one-error expectations. Also \(Ew_l\in\mathcal{E}_l\). Equality of the Gram matrices gives a unitary identification of \(\mathcal{E}_1\) with each \(\mathcal{E}_l\) sending \(Ew_1\) to \(Ew_l\) simultaneously for every listed error. Extend the isometry arbitrarily between the orthogonal complements. We have obtained an isometric embedding
+\begin{equation*}
+ \mathcal{D}:\mathbb C^{m'}\otimes\mathcal{E}_1\longrightarrow
+       (\mathbb C^d)^{\otimes k m_0},\qquad
+ \mathcal{D}(e_l\otimes Ew_1)=Ew_l .                                \tag{G9}
+\end{equation*}
+Any logical Hamiltonian acts tensored with the identity on \(\mathcal{E}_1\) through this embedding and is zero on its unused complement. This preserves its norm, including plant couplings. A single physical helper error on a clean evolving vector acts solely on the second factor. There is no syndrome measurement or correction pulse.
+
+\subsubsection{5.2. Loading the blocks under the budget}
+
+Choose \(c'<c\) and a fixed \(\delta>0\) so that \(c'(1-1/k)(D-\delta)>1\). Use \(k\) groups of \(n=\lfloor c'\log(g)/k\rfloor\) fresh helpers. In one group a unitary can load the first \(m_0\) sites into \(v_1\) except with probability at most \(e^{-n(D-\delta)}\) in the absence of noise. Indeed in a product eigenbasis of \(\tau\), take the strings where the likelihood ratio to uniform is at least \(e^{-n(D-\delta)}\). Their uniform mass tends to zero by the law of large numbers. Their number is eventually at most \(d^{n-m_0}\). Send them to orthogonal vectors in the requested subspace and complete the unitary. The omitted Gibbs mass is bounded by the threshold itself.
+
+Each unitary takes time at most \(\pi/g\) using its bounded Hermitian logarithm. Run the group operations consecutively. Include a separate group of \(o(\log g)\) sites whose size tends to infinity, including the plant, to load the plant into a fixed pure basis state to accuracy \(o(1)\) by the same rule. All untouched groups are initially stationary. The trace-norm error made by ignoring the local terms for each active group, including its short subsequent wait, is \(O(n/g)\) by Duhamel and trace-norm contraction. Discarding unused sites is just taking their marginal. Their later uncoupled trace-preserving evolution has no effect. At the end of these preparations the \(k\) block states are independent and each misses \(v_1\) with probability at most
+\begin{equation*}
+                 \varepsilon=e^{-n(D-\delta)}+O(n/g)
+                                    =o(g^{-1/(k-1)}).
+\end{equation*}
+The projection onto \(\mathcal{E}_1\) is the sum of the mutually exclusive patterns with at least two blocks on their \(v_1\) lines. Hence the probability outside \(\mathcal{E}_1\) is at most \(k\varepsilon^{k-1}=o(1/g)\), also for nondiagonal block states. The full active marginal tends in trace norm to the product of the pure plant basis state and \(w_1\). For sufficiently large \(g\) the chosen groups fit into \(K\ge c\log g\). Only the last \(O(1/g)\) part of the fixed time budget is used.
+
+\subsubsection{5.3. Final controls and the first-order expansion}
+
+Apply a logical unitary taking the pure basis input with label 1 to \(\psi(S)\), acting entirely inside the old joint space and as the identity on its complement. Allow time \(\pi/g\). Then apply the path in reverse. Both operations use the embedding (G9). For these two stages together the active physical size and the total scaled time are fixed.
+
+With all noise omitted, every vector in the plant space tensored with \(\mathcal{E}_1\) reaches the ground subspace. The preparation unitary stays in the old space, which \(V(S)^*\) takes to the ground space. Thus the noiseless pulled-back excitation projector kills the entire input subspace and is bounded by its orthogonal complement. Its true initial expectation is \(o(1/g)\), without a square-root loss from coherences.
+
+Expand as in (G6) for both stages and all active generators. The remainder is \(O(g^{-2})\). In the coefficient of \(1/g\) one can use the clean product input, by trace-norm convergence. At every intermediate time the noiseless continuation sends that evolving vector to the ground space. Consequently all commutators and negative anticommutator terms vanish in the coefficient. A helper jump has zero contribution by (G9) and the continued identity action on the second factor. A plant jump during the preparation unitary stays in the old joint space and likewise has zero contribution. Only plant jumps during the reversed path remain, with cost precisely \(\int_0^S F(u)\,du\).
+
+This proves the matching upper limit for each fixed extended path. Take near minimizers in (G3) and then use (G4). The same \(c\) works for every approximation accuracy because \(m_0\) is fixed before \(g\) tends to infinity. This proves (G1).
+
+\subsection{6. Closed form for resolved thermal transitions and dephasing}
+
+In (G3) adding a scalar to any \(L_\alpha\) has no effect, since \(\psi(u)\) lies in \(P(u)\). Suppose there is a list of jumps, after these shifts and any unitary mixing, such that each jump either maps into \(Q\) or maps from \(Q\) into \(P\) and annihilates \(o\). Suppose the plant matrix
+\begin{equation*}
+                   R_*=\sum_\alpha L_\alpha^* Q L_\alpha
+\end{equation*}
+commutes with \(P\). Thus \(PR_*P=bP\), \(b=B\). Write \(a\) for the minimum eigenvalue on \(Q\). Then
+\begin{equation*}
+                    C_\mathcal{L}=\frac{\pi}{16}(3b+\min(a,b)).    \tag{G10}
+\end{equation*}
+In particular these hypotheses apply to arbitrary classical transitions \(\sqrt{w_{ji}}|j\rangle\langle i|\), \(j\ne i\), with arbitrary additional diagonal jumps \(\operatorname{diag}(h_{\alpha i})\) in a basis starting at \(o\). With index 0 denoting \(o\),
+\begin{equation*}
+ b=\sum_{j\ne0} w_{j0},\qquad
+ a=\min_{i\ne0}\left\{\sum_{j\ne0,i} w_{ji}
+                 +\sum_\alpha|h_{\alpha i}-h_{\alpha0}|^2\right\}.
+\end{equation*}
+Use the shifted diagonal jumps with zero ground entry. For star transitions between the ground and the other levels, with no extra dephasing, \(a=0\). The qubit with additional \(\kappa\mathcal{D}[Q]\) has \(a=\kappa\). Formula (G10) does not presume that transitions sharing one bath operator can be split into separate jumps.
+
+For \(0\le u\le\pi/2\), \(\|Q\psi(u)\|\le\sin u\) by the angle bound from §3. The same bound for every initial unit vector of \(P\) gives \(\|P(u)Q\|\le\sin u\) by taking adjoints. Hence \(\|(I-P(u))y\|\ge\cos u\|y\|\) for every vector \(y\) in \(Q\). Keep just the jumps with range in \(Q\). With \(x=\|Q\psi(u)\|^2\),
+\begin{equation*}
+ F(u)\ge\cos^2u\,\langle\psi(u),R_*\psi(u)\rangle
+       \ge\cos^2u\,\big(b(1-x)+ax\big)
+       \ge\cos^2u\,\big(b\cos^2u+\min(a,b)\sin^2u\big).
+\end{equation*}
+Integration gives the claimed lower bound. When \(a\ge b\) the fixed-anchor rotation of §2 attains it.
+
+If \(a<b\), let \(e\) be a minimizing excited eigenvector. Use two distinct memory labels \(U,W\), with \(U\) the initial label. Rotate \(o\otimes U\) toward \(e\otimes W\) at unit speed. In parallel rotate fresh ground vectors toward all other members of an orthonormal basis of
+\begin{equation*}
+                Q\mathbb C^d\otimes\operatorname{span}\{U,W\}
+\end{equation*}
+containing \(e\otimes W\). Use distinct fresh labels outside \(\{U,W\}\). The planes are orthogonal, so the norm of the simultaneous generator is one. The anchor equals \(\cos u\,o\otimes U+\sin u\,e\otimes W\). On the displayed subspace the complementary projection \(I-P(u)\) multiplies lengths by \(\cos u\). All ground-range jumps annihilate \(o\) and therefore map the anchor into the untouched line \(o\otimes W\). Thus the bound is attained pointwise up to \(\pi/2\). Keep the path constant thereafter, with zero cost.
+
+\subsection{7. Dependence on the copy count and the norm convention}
+
+Assume \(B>0\). Constants below may depend on the fixed plant, generator and \(T\). For each \(0<\delta<D\) there are positive constants \(c_0,C_\delta\) such that for all \(g\ge0\), \(K\ge0\),
+\begin{equation*}
+ \max\left\{(1-1/d)\,[d\lambda_{\min}(\tau)e^{-\kappa T}]^{K+1},
+                \frac{c_0}{1+g}\right\}
+       \le\epsilon_K(g,T)
+       \le C_\delta\left(e^{-(D-\delta)K}+\frac{1}{1+g}\right),
+       \quad \kappa=\|\mathcal{L}(I)\| .                           \tag{G11}
+\end{equation*}
+The first term follows by comparing the state with the subsolution \((\lambda_{\min}(\tau)e^{-\kappa t})^{K+1}I\). The drive commutes with the identity. For the second, take the last interval of physical length
+\begin{equation*}
+ h=\min\{T,\ B/(8\ell(1+g)),\ 1/M,\ B/(16M^2)\}.
+\end{equation*}
+Use (G6) with \(R=gh\), or use physical time directly, including at \(g=0\). The integrand at the ground anchor is at least \(B/2\) by the Lipschitz estimate. Minimizing \(x-2Mh\sqrt x\) costs at most \(M^2h^2\). The Dyson remainder is bounded by \((Mh)^2e^{Mh}/2\). Thus \(\epsilon_K\ge Bh/4\). In particular no number of extra helpers removes the floor at fixed total norm.
+
+For the upper estimate, choose \(k\ge3\) and \(\delta'>0\) so \((1-1/k)(D-\delta')>D-\delta\). In §5 take \(n=\lfloor\min(K,\log(g)/(D-\delta))/k\rfloor\) throughout for \(g>1\). Load only the helpers. On the resulting logical memory a fixed unitary maps every plant vector with label 1 into the ground space, using at least \(d\) labels. Apply it in time \(\pi/g\). Noise in this last constant-size unitary costs \(O(1/g)\) directly. Initial failure costs at most \(k(e^{-n(D-\delta')}+O(n/g))^{k-1}\) as before. Since \(n=O(\log g)\), this proves (G11) for large \(g,n\), and a larger constant covers all other cases.
+
+Consequently
+\begin{equation*}
+ \log(1/\epsilon_K(g,T))=\Theta(1+\min\{K,\log(1+g)\}).
+\end{equation*}
+Use also the idle choice \(\epsilon_K\le1-\langle o,\tau o\rangle<1\). The logarithmic order extends the qubit law of \#8998. Formula (G1) gives more information if the budget increases with size. For example \(g=g_0 K^\alpha\), \(g_0,\alpha>0\), gives error \((C_\mathcal{L}/g_0+o(1))K^{-\alpha}\), including the extensive cap \(\alpha=1\). A bound on each local coupling would define a different feasible set.
+
+For completeness the fixed-budget optimum converges as \(K\to\infty\) by ignoring helpers. For positive \(g\) this limit strictly improves on the Gibbs value. Choose an excited Gibbs eigenvector \(e\) and orthogonal eigenvectors \(v,w\) of the largest and smallest Gibbs eigenvalues. For some fixed \(k_0\),
+\begin{equation*}
+ \langle e,\tau e\rangle\lambda_{\max}^{k_0}>
+ \langle o,\tau o\rangle\lambda_{\min}^{k_0}.
+\end{equation*}
+At the end of the interval couple \(e\otimes v^{\otimes k_0}\) and \(o\otimes w^{\otimes k_0}\) at strength \(g\). In the short-time expansion of the ground probability the linear coefficient vanishes. The quadratic coefficient is \(g^2\) times the positive population difference. The only mixed term applies local generators after the commutator on the stationary product. Its plant marginal vanishes because the commutator has zero helper trace and helper generators are trace preserving. Thus a short pulse suffices. More generally, as \(g\downarrow0\), uniformly in \(K\),
+\begin{equation*}
+ \operatorname{tr}(Q\tau)-\epsilon_K(g,T)
+      =g\int_0^T\|i[\tau,e^{s\mathcal{L}^*}P]\|_1\,ds+O(g^2).         \tag{G12}
+\end{equation*}
+Indeed, expand to first order in the drive about the free product semigroup. Stationarity and unitality of the dual on helpers give the commutator in (G12) tensored with their product state, up to sign. Trace-norm duality at each time gives the upper bound, attained at first order by the corresponding signed spectral matrix on the plant alone. The Dyson tail is at most \((2gT)^2e^{2gT}/2\), by trace-norm contraction on Hermitian matrices. If the integral vanishes, the improvement is uniformly \(\Theta(g^2)\) for \(K\ge k_0\). Indeed the preceding fixed-size pulse has positive coefficient of \(g^2\) for small fixed duration by its time expansion. This second case includes resolved transitions, diagonal dephasing and diagonal drift in the Gibbs basis.
+
+\subsubsection{7.1. Degenerate ground spaces}
+
+Let \(P\) instead be a ground projector of rank \(1\le r_0<d\) and assume the Gibbs state is scalar there. In (G3) also minimize over every unit anchor \(z\) in the range of \(P\otimes I\). Replace \(B\) by the least eigenvalue on the ground space of \(\sum_\alpha PL_\alpha^*QL_\alpha P\). The proof gives (G1) and (G3)--(G9) with these conventions. Indeed the starting integrand is at least \(B\). The fixed-anchor upper bound uses a minimizing product anchor. The extension still uses unused ground vectors. In (G5) keep the plant coordinates of the actual anchor and include a unit-sphere net in the compressed ground space. A change by \(\eta\) in the anchor costs at most \(2\ell R\eta\). The normalized ground projection in §4 is one of the allowed anchors, and the loading unitary in §5 can reach any prescribed endpoint vector in the old joint space. In (G11) replace \(1-1/d\) by \(1-r_0/d\). For \(B>0\) this gives all the order estimates above. Formula (G12) and its alternative also hold. For the weak drive pulse, use any one ground eigenvector paired with an excited eigenvector. We use (G10) only for a single target line.
+
+\subsection{8. Prior results and scope}
+
+Jacobs, \emph{Twenty open problems in quantum control}, Problem 15 (arXiv:1304.0819), asks how the limit scales with the size of an equally noisy controller. Harwood, Brunelli and Serafini (arXiv:2204.00479) study a discrete collision model. Here the continuous local generators act during all operations. The model specifies their action during strong drives. It does not derive them from microscopic reservoirs.
+
+Denis Titov, PC1432 \#8998, established the qubit order, including the fixed-budget floor, short-drive gain and logarithmic sufficiency by independent majority preparations. Its §1 leaves the fast-control coefficient and convergence rate at fixed budget open. The subsolution and independent warm preparations above extend those arguments. Our loading uses a high-likelihood subspace and an error-correcting code to avoid a first-order helper cost. The criterion \(c>1/D\) is sufficient. We do not infer its necessity from (G11), or an exact fixed-budget convergence rate.
+
+Qingyun Qian, PC6974 \#6605, gave the excited-first qubit protocol achieving \(3\pi b/16\) with an ideal auxiliary, improving the proposed static protocol of Wang, Vinjanampathy, Strauch and Jacobs (arXiv:1205.3456). The last-pulse computation there explains why only jump gains matter to first order. The reply dated December 25, 2026 explicitly leaves optimality open. A budget charging only the nonlocal interaction can permit extra plant rotations, unlike the total cap in (G1). The distinction matters even in dimension two. The dilation in §4 also uses the helper-only interaction-picture reduction of PC2574 \#6767, which addresses slow-control steady cooling. PC1431 \#8968 treats a cold damped helper and restricted interactions for its explicit optimum. PC1427 \#8973 treats sustained cooling with a cold port. None of those control classes is used for the achievability proof in §5.
+\newpage
+\section{PC1432. The critical number of noisy copies}
+
+\subsection{1. Result}
+
+Use the control model and notation of GEODESIC §1. In particular, there is a \textbf{total} cap \(g\) on the joint drive, with independent baths always on. The initial distribution is \(\tau^{\otimes n}\) on \(n=K+1\) sites. Assume that the complex unital associative algebra generated by the local jumps \(L_\alpha\) is \(M_d(\mathbb C)\). In this condition do not adjoin their adjoints. It holds for the thermal qubit of \#8998 and for resolved classical transitions on a strongly connected graph with arbitrary additional dephasing. Products along directed paths give all matrix units. It implies \(B>0\), since otherwise the ground line would be invariant.
+
+Write \(\omega_m=I/d^m\) and let \(\sigma_{m,V}(T)\) be the full terminal state of \(m\) sites under a bounded measurable joint drive \(V\) over a fixed time \(T>0\). Define
+\begin{equation*}
+ R(T)=\sup_{m\ge1,\ V}\frac1m D(\omega_m\Vert\sigma_{m,V}(T)).
+ \tag{C1}
+\end{equation*}
+Each drive in this definition has a finite bound, with no common cap in the supremum. Equivalently we optimize a normalized log determinant on finite registers. No ground-state test occurs in (C1). This regularized formula does not require an optimizer or give a finite cutoff for \(m\).
+
+Let \(p_0=(d-1)/d\). For constants depending only on the fixed model and \(T\), and on \(r\) in the upper bound,
+\begin{equation*}
+ \max\left\{\frac{c_0}{1+g},\ \frac{p_0}{2}
+       \exp[-(K+1)R(T)-C\sqrt{K+1}]\right\}
+ \ \le\ \epsilon_K(g,T)\
+ \le C_r\left[\exp(-rK)+\frac1{1+g}\right]
+ \quad(0<r<R(T)).
+ \tag{C2}
+\end{equation*}
+These estimates hold for all \(K\ge0\), \(g\ge0\). In particular, as \(K,g\) both tend to infinity, with no relation imposed,
+\begin{equation*}
+ \log(1/\epsilon_K(g,T))
+      =(1+o(1))\min\{KR(T),\log g\}.
+ \tag{C3}
+\end{equation*}
+There is a sharp threshold in the copy count. With \(C_\mathcal{L}\) given by (G3)--(G4),
+\begin{equation*}
+ \begin{aligned}
+  \liminf K/\log g>1/R(T)&\ \Longrightarrow\
+     g\epsilon_K(g,T)\longrightarrow C_\mathcal{L},\\
+  \limsup K/\log g<1/R(T)&\ \Longrightarrow\
+     g\epsilon_K(g,T)\longrightarrow+\infty .
+ \end{aligned}
+ \tag{C4}
+\end{equation*}
+For every fixed \(b_*>C_\mathcal{L}\) the smallest \(K\) giving
+\(g\epsilon_K(g,T)\le b_*\) thus satisfies
+\begin{equation*}
+ \frac{\log g}{R(T)}-O(\sqrt{\log g})
+        \ \le K_{\min}(g)\le\left(\frac1{R(T)}+o(1)\right)\log g .
+\end{equation*}
+This determines the leading coefficient in the required copy count. At \(K/\log g\to1/R(T)\) only the logarithmic estimate (C3) is asserted. In particular we do not infer a prefactor there.
+
+\subsection{2. Pressure bounds and ordered eigenvalues}
+
+Use \(\operatorname{tr}_n=d^{-n}\operatorname{Tr}\) and
+\(\|A\|_{2,n}^2=\operatorname{tr}_n(A^*A)\). Set
+\begin{equation*}
+ \kappa_0=\sum_\alpha d^{-1}\operatorname{Tr}(L_\alpha^*L_\alpha),
+ \quad Y=-\log(d^n\rho),\qquad J=\operatorname{tr}_nY .
+\end{equation*}
+Here \(\rho\) is the controlled state on the whole register. It stays positive definite. On any interval of length \(u\), write the variation of constants formula with all jump gains in the source term. The homogeneous part is \(\rho\mapsto W\rho W^*\). Its matrix propagator satisfies
+\begin{equation*}
+ \frac{d}{dt} W^*W
+   =-W^*\left(\sum_{a,\alpha}L_{a\alpha}^*L_{a\alpha}\right)W
+   \ \ge -n\ell W^*W ,
+\end{equation*}
+where \(a\) indexes sites. Thus the new state dominates \(W\rho W^*\) and \(W^*W\ge e^{-n\ell u}I\). By comparing \(\rho^{1/2}W^*W\rho^{1/2}\) with \(\rho\), every ordered eigenvalue of the state is at least \(e^{-n\ell u}\) times its earlier value. In descending order for the eigenvalues \(y_i\) of \(Y\),
+\begin{equation*}
+                      y_i(t+u)\le y_i(t)+n\ell u .             \tag{C5}
+\end{equation*}
+
+Differentiating the log determinant almost everywhere gives
+\begin{equation*}
+ J'=n\kappa_0-\mathcal E,\qquad
+ \mathcal E=\sum_{a,\alpha}\|\rho^{-1/2}L_{a\alpha}\rho^{1/2}\|_{2,n}^2
+   = d^{-n}\sum_{a,\alpha,i,j}
+       |(L_{a\alpha})_{ij}|^2 e^{y_i-y_j}.
+ \tag{C6}
+\end{equation*}
+Hamiltonian terms drop by cyclicity. The last equality uses any instantaneous eigenbasis, with no eigenbasis differentiability assumption.
+
+The finite-size suprema of \(J(T)\) are superadditive by independent tensor products of driven registers. Therefore (C1) also equals the large-size limit of those suprema per site. Waiting at the stationary product before starting any drive proves monotonicity. Applying (C6) to the remaining time gives
+\begin{equation*}
+ D\le R(T)\le D+\kappa_0T,\qquad
+ 0\le R(T+u)-R(T)\le\kappa_0u .
+\end{equation*}
+In the qubit with lowering and raising rates \(a,b\), each pair in (C6) has weight \(a e^x+b e^{-x}\ge2\sqrt{ab}\), times the squared modulus of the matrix element of the unscaled lowering operator. Its normalized Hilbert--Schmidt norm squared is \(1/2\). Hence
+\begin{equation*}
+ R(T)\le D+T\left((a+b)/2-\sqrt{ab}\right).
+ \tag{C7}
+\end{equation*}
+The same argument works for pairs of adjoint transitions in larger dimensions. A single diagonal dephasing jump is normal. Its squared matrix entries have equal row and column sums at each index, so \(e^x\ge1+x\) shows it adds nothing to this upper growth bound.
+
+\subsection{3. A dimension-independent variance estimate}
+
+We claim
+\begin{equation*}
+           \operatorname{tr}_n(Y-JI)^2\le C_1\mathcal E.         \tag{C8}
+\end{equation*}
+It matters that (C6) only controls one sign of the differences. Here is an explicit propagation through products of jumps.
+
+Fix a site \(a\). For a word \(X=A_r\cdots A_1\) of length \(r\ge1\) in the local jumps at that site, put \(x_{ij}=y_i-y_j\). For \(t>0\) and an integer \(h\), use the spectral projections of \(Y\)
+\begin{equation*}
+ E_h=1_{[ht,(h+1)t)}(Y),\qquad
+ P_l=1_{[(h+1+l/r)t,\infty)}(Y)\quad (0\le l\le r).
+\end{equation*}
+For a source in \(E_h\), an entry with \(x_{ij}>2t\) has target in \(P_r\). In \(P_r X E_h\) split at the first intermediate \(l\) landing in \(P_l\). More precisely, insert \(P_l+(I-P_l)\) after successive factors starting from the right and stop each term at the first \(P_l\). Since \(P_0E_h=0\), each resulting term contains \(P_l A_l(I-P_{l-1})\), with all other factors bounded in operator norm by constants of the word. Thus
+\begin{equation*}
+ d^{-n}\sum_{x_{ij}>2t}|X_{ij}|^2
+ \le\sum_h\|P_r XE_h\|_{2,n}^2
+ \le C_X\sum_{h,l}\|P_l A_l(I-P_{l-1})\|_{2,n}^2.
+\end{equation*}
+For a fixed \(l,i,j\), a nonzero entry of the last compression requires \(x_{ij}\ge t/r\). At most \(1+x_{ij}/t\) integer values of \(h\) occur. Integrate with respect to \(8t\,dt\) on \((0,\infty)\). The left now has multiplier \((x_{ij})_+^2\). On the right we use
+\(\int_0^{rx}8(t+x)\,dt=(4r^2+8r)x^2\) for \(x>0\). Consequently
+\begin{equation*}
+ d^{-n}\sum_{i,j}|X_{ij}|^2 (x_{ij})_+^2
+ \le C'_X d^{-n}\sum_{\alpha,i,j}|(L_{a\alpha})_{ij}|^2 e^{x_{ij}},
+\end{equation*}
+using \(x_+^2\le e^x\). The identity word makes zero contribution.
+
+Each member of a fixed finite unitary twirl on one site, for instance the Weyl shifts and phases, and its adjoint are finite linear combinations of such words. Use Cauchy--Schwarz and apply the last estimate to the unitary and its adjoint to bound \textbf{both} signs in \(\|[Y,U_a]\|_{2,n}^2\). The constants depend only on the local matrices. The average conjugation \(E_a\) by the twirl replaces site \(a\) by a normalized trace times the identity. By convexity,
+\(\|Y-E_aY\|_{2,n}^2\) is at most the average of those squared commutator norms. The \(E_a\) are commuting orthogonal projections and their product sends \(Y\) to \(JI\). The inequality \(I-\prod_a E_a\le\sum_a(I-E_a)\) on the matrix Hilbert space now gives (C8).
+
+\subsection{4. From a typical log determinant to every macroscopic quantile}
+
+Let \(b\) be the \(\lceil p_0d^n/2\rceil\)-th largest \(y_i(T)\). For
+\begin{equation*}
+                    Z(u)=b-n\ell u-J(T-u)
+\end{equation*}
+at least a fraction \(p_0/2\) of the \(y_i(T-u)\) are at least \(b-n\ell u\) by (C5). Therefore their total variance in (C8) is at least \((p_0/2)Z_+(u)^2\). Combining (C6) and (C8),
+\begin{equation*}
+          Z'(u)=-n\ell+J'(T-u)\le-\frac{p_0}{2C_1}Z_+(u)^2
+                   \quad\text{almost everywhere}.
+\end{equation*}
+In particular \(Z(u)\le 2C_1/(p_0 u)\) for \(0<u\le T\), by integrating the reciprocal while \(Z\) is positive. Monotonicity of \(R\) gives
+\begin{equation*}
+ b\le nR(T)+n\ell u+\frac{2C_1}{p_0u}.
+\end{equation*}
+Take \(u=\min(T,n^{-1/2})\). The sum of the smallest \(p_0 d^n\) eigenvalues of \(\rho(T)\) is at least \((p_0/2)e^{-b}\), by the definition of the quantile. The rank-\(p_0d^n\) terminal excitation projector has at least this expectation. This proves the copy-dependent lower bound in (C2). The other lower bound is (G11). The argument works with any fixed positive rank fraction in place of \(p_0\).
+
+\subsection{5. Achievability under a single total cap}
+
+Fix \(r<R(T)\), \(r>0\). Choose one finite register of size \(m\) and one finite drive of norm bounded by \(M_0\) giving a terminal state \(\sigma\) with \(m^{-1}D(\omega_m\Vert\sigma)>r'\), where \(r'>r\). Choose \(k\ge3\) fixed so that \((1-1/k)r'>r\). Use the code of GEODESIC §5.1, with a fixed block of \(m_0\) physical helpers and a fixed label vector \(v_1\) in it.
+
+In each of \(k\) independent groups of \(N\) helpers, with \(N\) a multiple of \(m\), run \(N/m\) independent copies of the finite drive. For the fully run copies, a joint unitary can load \(v_1\) into the first \(m_0\) sites with failure probability at most \(e^{-Nr'}\) for all sufficiently large \(N\). Indeed, in the product eigenbasis of \(\sigma^{\otimes N/m}\), the uniform fraction of strings with likelihood ratio to uniform at least \(e^{-Nr'}\) tends to zero by the law of large numbers. The mean log ratio per site under uniform is \(-D(\omega_m\Vert\sigma)/m<-r'\). Eventually those strings fit in the \(d^{N-m_0}\)-dimensional target subspace. The omitted mass is at most the threshold.
+
+Use only \(N=O(\log g)\). The total norm required in parallel is at most \(kNM_0/m<g\) eventually. Reserve the last \(L/g\) units of physical time for loading and finishing, with \(L\) fixed. End the finite drives that much early. On one group the resulting trace-norm change from its ideal fully driven state is \(O(N/g)\), by integrating the bounded generator over the omitted interval. During the reserved interval perform the \(k\) loading unitaries in succession, each in time \(\pi/g\). Omitting the local terms during loading and subsequent waiting incurs another \(O(N/g)\) in trace norm. No uncapped operations are used. The groups are still independent. Their individual failure probabilities are bounded by
+\begin{equation*}
+                 \eta_N=e^{-Nr'}+O(N/g).
+\end{equation*}
+By §5.1 of GEODESIC the input lies outside logical label 1 with probability at most \(k\eta_N^{k-1}\), since at least two successful blocks suffice. The bound holds for coherent errors by testing the mutually orthogonal patterns of success and failure.
+
+For (C2) take
+\(N=m\lfloor\min(K,\log(g)/r)/(km)\rfloor\) for \(g>1\).
+Use at least \(d\) logical labels and finish by the fixed-size unitary of (G11) that maps every plant vector with label 1 to the ground subspace. Thus \(L=(k+1)\pi\) suffices. The final noise error is \(O(g^{-1})\) and
+\begin{equation*}
+ k\eta_N^{k-1}\le C_r\left(e^{-rK}+g^{-1}\right)
+\end{equation*}
+by the choice of \(k\). Bounded \(g\) or bounded \(N\) can be covered by increasing the constant. This proves (C2) and hence (C3), letting \(r\) increase to \(R(T)\) after the limit.
+
+For the first part of (C4), choose \(1/R(T)<c'<\liminf K/\log g\). Now choose the finite protocol, \(r'\) and \(k\) above with \(c'(1-1/k)r'>1\). Use \(N=m\lfloor c'\log(g)/(km)\rfloor\). Take an additional independent group including the plant, of size tending to infinity but \(o(\log g)\), left stationary until the final pulses. Load the plant alone to \(o(1)\) error as in §5.2 of GEODESIC. With a fixed nearly optimal extended path of length \(S\) from (G4), reserve \(L=(k+2)\pi+S\). We have
+\begin{equation*}
+         \eta_N=o(g^{-1/(k-1)}),\qquad k\eta_N^{k-1}=o(1/g).
+\end{equation*}
+Thus the active input tends to the clean vector in trace norm. Its weight outside the protected label is \(o(1/g)\). These are exactly the two hypotheses for the first-order expansion of §5.3 of GEODESIC. This gives the matching upper coefficient as the path accuracy increases. The unrestricted-copy lower bound is (G7). The second part of (C4) follows immediately from (C2).
+
+The upper constructions and (C1), (C5)--(C7) did not need the algebra condition. That condition enters in the converse through (C8). The formula leaves open a closed evaluation of \(R(T)\) and the rate of approach to the infinite-helper optimum at a fixed finite norm.
+\newpage
+\section{PC1432. The Gibbs compression exponent can be strictly improved}
+
+\subsection{1. A two-temperature criterion for a single bath}
+
+Use the thermal qubit of \#8998 and CRITICAL. Write \(a>b>0\) for the lowering and raising rates, \(\beta=\log(a/b)\), \(q_s=(1+e^s)^{-1}\), and \(h(u)=-u\log u-(1-u)\log(1-u)\). The equilibrium excitation is \(q_\beta\). The bath temperature and rates stay fixed throughout. The parameters \(s_j\) below only specify an ordering of strings.
+
+Fix \(0<p<1\), put \(\theta=p\beta\), and define
+\begin{equation*}
+ t=\frac1{a+b}\log\frac{1/2-q_\beta}{q_\theta-q_\beta},
+ \qquad
+ F(s)=b(1-q_s)(e^{(1/p-1)s}-1)+a q_s(e^{-(1/p-1)s}-1).
+ \tag{S1}
+\end{equation*}
+Suppose there are \(s_1,s_2>0\) and weights \(\alpha_1,\alpha_2>0\) summing to one with
+\begin{equation*}
+ \sum_j\alpha_j h(q_{s_j})=h(q_\theta),\qquad
+                    \sum_j\alpha_j F(s_j)<0 .                 \tag{S2}
+\end{equation*}
+Then for every \(T>t\),
+\begin{equation*}
+                          R(T)>D(I/2\Vert\tau).                \tag{S3}
+\end{equation*}
+In particular the threshold \(1/R(T)\) for the optimal fast-control coefficient is strictly smaller than \(1/D\). The strict example uses ordinary amplitude damping, with no auxiliary reset or additional reservoir.
+
+For example take \(a=1,\ b=e^{-20},\ p=1/2,\ \theta=10\). Set \(s_1=\log 2\). Choose \(\alpha_1=\alpha>0\) small and choose \(s_2=s_2(\alpha)\) by the equality in (S2). This is possible since \(h(q_s)'=-s q_s(1-q_s)<0\) for positive \(s\). At \(\alpha=0\) the weighted sum of \(F\)'s is zero. Its derivative there is
+\begin{equation*}
+ F(\log 2)+\frac{2(1-e^{-20})}{10}
+                   [h(1/3)-h(q_{10})]<0 .
+\end{equation*}
+Indeed \(F(\log 2)=(4e^{-20}-1)/6\) and the bracket is less than \(\log 2<0.7\). This proves (S2) without an asymptotic temperature limit.
+
+\subsection{2. A moment pulled back through the bath}
+
+Let \(N(x)\) be the number of ones in an \(n\)-bit string. The diagonal state evolves as independent two-state chains in the absence of control. Under the product equilibrium law \(\lambda(x)=e^{-\beta N(x)}/(1+e^{-\beta})^n\), the terminal moment of \(e^{\beta N}\) is
+\begin{equation*}
+             M_0=\left(\frac{2}{1+e^{-\beta}}\right)^n .
+\end{equation*}
+Weighting the terminal string by \(e^{\beta N}/M_0\) makes its law uniform. By detailed balance the earlier string a time \(t\) back is then distributed as the product of \(n\) Bernoulli variables with parameter \(q_\beta+(1/2-q_\beta)e^{-(a+b)t}=q_\theta\). Consequently the pulled-back moment
+\(w(x)=\mathbb E_x e^{\beta N(X_t)}\) is a constant times \(e^{(\beta-\theta)N(x)}\) and
+\begin{equation*}
+                 \lambda(x)w(x)/M_0
+                  =e^{-\theta N(x)}/(1+e^{-\theta})^n .
+ \tag{S4}
+\end{equation*}
+
+Insert a short additional operation before this final waiting period. At its start, apply a permutation \(\pi_n\) sending strings sorted by increasing \(N\) onto strings sorted by increasing energy
+\begin{equation*}
+ E_n(x)=\sum_{j=1}^2 s_j N_j(x),
+\end{equation*}
+where \(N_j\) counts ones in group \(j\), of size \(n_j\) with \(n_1=\lfloor\alpha_1 n\rfloor,\ n_2=n-n_1\). Break ties in any fixed manner. Wait \(\delta\) under the bath and apply \(\pi_n^{-1}\). Use stationary waiting for any surplus time. For the moment allow zero pulse durations. Section 5 restores bounded drives.
+
+Put \(m_n(x)=N(\pi_n^{-1}x)\) and let \(P_\delta\) be the free Markov kernel. By (S4) the new terminal moment divided by \(M_0\) is
+\begin{equation*}
+ \frac{M_\delta}{M_0}
+      =\sum_x \nu_n(x)\mathbb E_x
+              \exp\big((\beta-\theta)(m_n(X_\delta)-m_n(x))\big),
+ \quad
+ \nu_n(x)=\frac{e^{-\theta m_n(x)}}{(1+e^{-\theta})^n}.
+ \tag{S5}
+\end{equation*}
+
+\subsection{3. Ranks and entropy}
+
+For group proportions \(v=(v_1,v_2)\in[0,1]^2\) write
+\(e(v)=\sum\alpha_j s_j v_j\),
+\(H(v)=\sum\alpha_j h(v_j)\), and \(\bar s=\sum\alpha_j s_j\).
+For \(0\le u\le\bar s\) let
+\begin{equation*}
+ G(u)=\max_{e(v)=u}H(v),\qquad h(z(u))=G(u),
+\end{equation*}
+taking \(z\le1/2\) on the lower half and \(z\ge1/2\) on the upper half. The maximizer is unique by strict concavity. For interior \(u\) it is \(v_j=q_{\xi s_j}\), where \(\xi\in\mathbb R\) is fixed by the energy. The map from \(\xi\) to energy is strictly decreasing with negative derivative. Thus \(G\) is continuous, increases to \(\log 2\) and then decreases. In the interior \(G'(u)=\xi\). The function \(z\) is continuous. At
+\begin{equation*}
+ v_j^*=q_{s_j},\qquad u_*=e(v^*),
+\end{equation*}
+(S2) gives \(z(u_*)=q_\theta\). Since \(u_*<\bar s/2\), \(z\) is smooth near \(u_*\) with \(z'(u_*)=1/\theta\).
+
+For \(v_j(x)=N_j(x)/n_j\), we have uniformly in \(x\)
+\begin{equation*}
+                      m_n(x)/n=z(e(v(x)))+o(1).                 \tag{S6}
+\end{equation*}
+To see this take any subsequence with limiting \(v\). When \(0<e(v)<\bar s/2\), the exponential rate of the ascending rank in the \(E_n\) order is \(G(e(v))\). The at most \((n+1)^2\) types have sizes \(\exp(nH(v)+o(n))\) uniformly, by the binomial bounds. For the lower bound take types with strictly lower limiting energy tending to the maximizer. For the upper bound use the maximum up to the given energy. This includes every possible tie rank. Energy zero gives rate zero. In the upper half use the descending rank and complementation. At the midpoint both rank rates are \(\log 2\). The same rank computation for the \(N\)-order has rate \(h\) on each corresponding half. These facts force (S6) along the subsequence and compactness gives the uniform statement.
+
+The \(\nu_n\)-probability of a type \(v\) in (S5) has normalized log
+\begin{equation*}
+ H(v)-\theta z(e(v))-\log(1+e^{-\theta})+o(1)\le o(1).
+\end{equation*}
+The continuous main term vanishes only at \(v^*\). Indeed \(H(v)\le h(z(e(v)))\), with equality only at the entropy maximizer for that energy. The remaining one-variable expression is the negative binary relative entropy to \(q_\theta\). It vanishes only at \(z=q_\theta\). Thus every fixed neighborhood of \(v^*\) has exponentially small complement under \(\nu_n\).
+
+\subsection{4. A strict decrease in the exponential rate}
+
+We justify the sign in (S2) at fixed small \(\delta>0\), before sending \(n\) to infinity. In (S5) put
+\(B_n=N_\mathrm{flip}\), the number of coordinates different between \(x\) and \(X_\delta\). Conditional on \(x\), these are independent mismatches, each of probability at most \(c\delta\) for a fixed \(c\).
+
+Fix a small constant \(\eta>0\). For \(v(x)\) in a sufficiently small fixed neighborhood of \(v^*\) and \(B_n\le\zeta n\) with a sufficiently small fixed \(\zeta>0\), smoothness in §3 and (S6) imply
+\begin{equation*}
+ (\beta-\theta)(m_n(X_\delta)-m_n(x))
+ \le (1/p-1)(E_n(X_\delta)-E_n(x))+\eta B_n+o(n).
+ \tag{S7}
+\end{equation*}
+The \(o(n)\) is uniform. In fact \(E_n/n-e(v)=O(1/n)\), and \(|E_n(X_\delta)-E_n(x)|\le (\max_j s_j)B_n\). The derivative error can thus be made as small as needed by continuity of \(z'\).
+
+Without the cutoff on \(B_n\), the conditional expectation of the exponential of the two explicit terms on the right of (S7) factors. Its normalized log equals
+\begin{equation*}
+ \delta\sum_j\alpha_j\left[
+ (1-v_j)b(e^{(1/p-1)s_j+\eta}-1)
+ +v_j a(e^{-(1/p-1)s_j+\eta}-1)\right]+O(\delta^2+1/n).
+\end{equation*}
+This follows from the one-bit probabilities \(b\delta+O(\delta^2)\) and \(a\delta+O(\delta^2)\) of a change. At \(v^*\) and \(\eta=0\) the coefficient is strictly negative by (S2). Take \(\eta\) small and restrict the neighborhood accordingly. This part of (S5) has strictly negative exponential rate for all sufficiently small fixed \(\delta\).
+
+For completeness the excluded terms cannot change this sign. Outside the neighborhood let \(-c_1<0\) bound the limiting normalized log of its \(\nu_n\)-mass. Reduce \(\zeta>0\) further so that global uniform continuity of \(z\) and (S6) bound the left side of (S7) by \(c_1 n/2\) whenever \(B_n\le\zeta n\), for all large \(n\). This term has negative rate. For \(B_n>\zeta n\), its probability is at most \(2^n(c\delta)^{\zeta n}\) and the exponential weight is at most \(e^{(\beta-\theta)n}\). Reduce \(\delta\) once more, keeping \(\delta+t<T\). This proves
+\begin{equation*}
+                     \limsup_n \frac1n\log(M_\delta/M_0)<0.    \tag{S8}
+\end{equation*}
+
+\subsection{5. From a terminal moment to a finite driven register}
+
+Write \(\lambda_\delta\) for the new terminal diagonal law. Jensen's inequality under the uniform law \(U_n\) gives
+\begin{equation*}
+ \log M_\delta=\log\mathbb E_{U_n}[2^n\lambda_\delta(x)e^{\beta N(x)}]
+        \ \ge -D(U_n\Vert\lambda_\delta)+\beta n/2.
+\end{equation*}
+For \(M_0\) there is equality. Therefore (S8) gives a strict per-site gain in reverse relative entropy over equilibrium, already for some fixed finite \(n\).
+
+Fix such an \(n\) before bounding the drive. Use the positive time surplus to implement each permutation by a Hermitian logarithm over a short nonzero interval, with proportionately large but finite norm. The bath remains on. At this fixed size the total trace-norm error tends to zero with pulse durations by Duhamel's formula. The ideal terminal state is positive definite, so the strict determinant inequality survives by continuity. These finite drives are admissible in (C1). This proves (S3). The construction from §5 of CRITICAL enforces the common cap \(g\) when this finite protocol is used in the cooling problem.
+\newpage
+\section{A tensorized binary entropy bound for qubit registers}
+
+Use normalized traces \(\operatorname{tr}_n=2^{-n}\operatorname{Tr}\) and the associated norms \(\|X\|_2^2=\operatorname{tr}_n X^*X\). For \(B\ge0\) put
+\begin{equation*}
+ \operatorname{Ent}(B)=\operatorname{tr}_n(B\log B)
+             -(\operatorname{tr}_n B)\log(\operatorname{tr}_n B).
+\end{equation*}
+Let \(E_i\) be the trace-preserving conditional expectation deleting site \(i\), then tensoring with its identity. For \(X\ne0\) set
+\(v_i(X)=\|X-E_i X\|_2^2/\|X\|_2^2\).
+Define, with binary entropy \(h\) in nats,
+\begin{equation*}
+ f(v)=
+ \begin{cases}
+ \log2-h(1/2-\sqrt{v(1-v)}),&0\le v\le 1/2,\\
+ \log2,&1/2\le v\le 1 .
+ \end{cases}
+\end{equation*}
+Then for every matrix on \(n\) qubits
+\begin{equation*}
+   \frac{\operatorname{Ent}(X^*X)}{\|X\|_2^2}
+        \le\sum_{i=1}^n f(v_i(X))
+        \le n f\left(\frac1n\sum_{i=1}^n v_i(X)\right).        \tag{E1}
+\end{equation*}
+Product positive matrices attain the first bound. Identical positive factors attain both. In particular if \(\mu\) has ordinary trace one and von Neumann entropy \(nh(q)\), \(0\le q\le 1/2\), then
+\begin{equation*}
+              \sum_i v_i(\sqrt{\mu})
+                      \ge \frac n2(1-2\sqrt{q(1-q)}).          \tag{E2}
+\end{equation*}
+We include a direct proof. The key ingredient is the entropy version of two-by-two block norm compression.
+
+\subsection{1. Block compression}
+
+Let \(X=\begin{pmatrix}A&C\\ C^*&B\end{pmatrix}\ge0\) have blocks of size \(m\). The scalar matrix \(\widehat X=(\|X_{ij}\|_{2,m})_{i,j=1}^2\) uses \textbf{normalized} block Hilbert--Schmidt norms. Here \(\|D\|_{2,m}^2=\operatorname{Tr}(D^*D)/m\). It is positive semidefinite. For instance diagonalize \(C\) by independent left and right unitaries. If \(s_i\) are its singular values and \(a_i,b_i\) the resulting diagonal entries of \(A,B\), then \(s_i^2\le a_i b_i\). Sum and apply Cauchy--Schwarz. We claim
+\begin{equation*}
+ \operatorname{Ent}(X^2)\le
+  \operatorname{Ent}(\widehat X^2)+
+  \frac12\sum_{i,j=1}^2 \operatorname{Ent}(X_{ij}^*X_{ij}),       \tag{E3}
+\end{equation*}
+each entropy using its own dimension.
+
+For this paragraph use ordinary traces. Set \(g(u)=u^2\log u\) with \(g(0)=0\), and
+\begin{equation*}
+ \Delta(A,B,C)=\operatorname{Tr}g(X)-\operatorname{Tr}g(A)-\operatorname{Tr}g(B).
+\end{equation*}
+For fixed \(C\) this is jointly concave in the two diagonal blocks. To prove it, for \(t>0\) consider
+\begin{equation*}
+ H_t=\log\det(X+tI)-\log\det(A+tI)-\log\det(B+tI).
+\end{equation*}
+At each base point, by block-diagonal congruence and singular value decomposition reduce the diagonal blocks of \(X+tI\) to identities and the cross block to \(\operatorname{diag}(s_i')\), with \(0\le s_i'<1\). This changes neither \(H_t\) nor its directional derivatives if the same fixed congruence is applied along the direction. For variations \(U,V\) of the new diagonal blocks, minus the second derivative of the first log determinant is
+\begin{equation*}
+ \sum_{ij}
+ \frac{|U_{ij}|^2+|V_{ij}|^2+2s_i's_j'\operatorname{Re}(U_{ij}\overline{V_{ij}})}
+ {(1-(s_i')^2)(1-(s_j')^2)}
+ \ \ge\ \sum_{ij}(|U_{ij}|^2+|V_{ij}|^2).
+\end{equation*}
+Indeed \(1-s_i's_j'\ge (1-(s_i')^2)(1-(s_j')^2)\). This proves concavity of \(H_t\).
+
+Apply \(\log u=\int_0^\infty[(1+t)^{-1}-(u+t)^{-1}]\,dt\) and divide \(u^2\) by \(u+t\). With \(S^2=\operatorname{Tr} C^*C\), integration by parts yields
+\begin{equation*}
+ \Delta=\lim_{R\to\infty}
+ \left[2S^2\log(1+R)-R^2H_R+2\int_0^R t H_t\,dt\right].     \tag{E4}
+\end{equation*}
+At zero \(t^2H_t\to0\) also for singular blocks. At infinity \(R^2H_R\to-S^2\) by the first two terms of the log determinant expansion. Thus \(\Delta\) is a pointwise limit of concave functions after replacing the boundary term by its constant limit. In the scalar case \(\Delta(a,b,1)\) is also increasing in either argument by \(H_t=\log(1-1/((a+t)(b+t)))\).
+
+Return to the singular basis of \(C\). Average \(A,B\) by simultaneous diagonal signs, keeping \(C\) fixed. Concavity and unitary invariance give
+\begin{equation*}
+ \Delta(A,B,C)\le\sum_i\Delta(a_i,b_i,s_i).
+\end{equation*}
+If \(S=0\) the assertion is immediate. Otherwise, for \(s_i>0\),
+\(\Delta(a_i,b_i,s_i)=s_i^2\Delta(a_i/s_i,b_i/s_i,1)+2s_i^2\log s_i\).
+A zero singular value contributes zero. Use Jensen with weights \(s_i^2/S^2\), then the increasing property and Cauchy--Schwarz. With \(A_2=(\operatorname{Tr}A^2)^{1/2}\) and \(B_2\) defined likewise, this gives
+\begin{equation*}
+ \Delta(A,B,C)-2\operatorname{Tr}g(|C|)
+       \le S^2\Delta(A_2/S,B_2/S,1)
+       =\Delta(A_2,B_2,S)-2g(S).
+\end{equation*}
+Divide by \(m\) and use homogeneity of the last difference of degree two. Expanding the normalized entropies shows this is (E3).
+
+\subsection{2. Induction}
+
+The profile \(f\) is increasing and concave up to its constant part. For \(0<v<1/2\) put \(u=2\sqrt{v(1-v)}\). Then \(f'(v)=2\sqrt{1-u^2}\operatorname{arctanh}(u)/u\) decreases from \(2\) to \(0\). Its derivative with respect to \(u\) has the sign of \(u-\operatorname{arctanh}(u)\). For a positive two-by-two matrix \(A\) its two eigenvalues give the exact identity \(\operatorname{Ent}(A^2)=\|A\|_2^2 f(v_1(A))\).
+
+At any fixed size, the bound for positive matrices implies it for all matrices. For each unitary \(U\), polar decomposition \(X=V|X|\) and Hilbert--Schmidt Cauchy--Schwarz give
+\begin{equation*}
+ 2\operatorname{Re}\operatorname{tr}_n X^* U X U^*
+   \le \operatorname{tr}_n |X|U|X|U^*
+            +\operatorname{tr}_n |X^*|U|X^*|U^* .
+\end{equation*}
+Use the two factors \(|X|^{1/2}V^*UV|X|^{1/2}\) and \(|X|^{1/2}U|X|^{1/2}\) in the inner product. Twirling on site \(i\) gives
+\(\tfrac12(v_i(|X|)+v_i(|X^*|))\le v_i(X)\).
+The two positive matrices have the same spectrum. Apply the positive bound twice and use concavity and monotonicity.
+
+Now let \(X\ge0\) have \(n\) sites, grouped by the first qubit. We have
+\(\|\widehat X\|_2=\|X\|_2\) and
+\(\|E_1 X\|_2=\|(A+B)/2\|_{2,m}\le (\|A\|_{2,m}+\|B\|_{2,m})/2=\|E_1\widehat X\|_2\).
+This bounds the first term of (E3) by \(\|X\|_2^2 f(v_1(X))\). For the remaining terms use induction on the blocks, which need not be positive. The weights \(\|X_{ij}\|_{2,m}^2/(2\|X\|_2^2)\) sum to one. For each site \(l>1\) their weighted average of \(v_l(X_{ij})\) equals \(v_l(X)\), since the conditional expectation acts blockwise. Omit zero blocks. Jensen and (E3) give the first part of (E1). The second is another application of Jensen. This proves (E1) and hence (E2).
+\newpage
+\section{PC1432. A strict upper bound and an exact static criterion for the copy exponent}
+
+Use the thermal qubit of \#8998, with lowering and raising rates \(a>b>0\),
+and the register exponent \(R(T)\) of CRITICAL.
+Let \(\beta=\log(a/b)\), \(q_s=(1+e^s)^{-1}\),
+\(e(s)=\log2-h(q_s)\) for binary entropy h in nats, and
+\(D=\log\cosh(\beta/2)\). For every fixed \(T>0\),
+\begin{equation*}
+ D\le R(T)< D+T\big((a+b)/2-\sqrt{ab}\big).                        \tag{T1}
+\end{equation*}
+The right inequality is strict even in the supremum over all finite
+sizes and all finite drive strengths. We also give a necessary and
+sufficient condition for strictness on the left. It involves no
+time-dependent controls. It still quantifies over arbitrary finite
+matrix sizes.
+
+\subsection{1. Static tests and their dynamics}
+
+For \(0<p<1\), put \(\theta=p\beta\) and
+\begin{equation*}
+ t(p)=\frac1{a+b}\log\frac{1/2-q_\beta}{q_\theta-q_\beta},\qquad
+ v(p)=\frac{(a+b)(q_\theta-q_\beta)}
+             {\beta q_\theta(1-q_\theta)}=\frac1{t'(p)} .
+\end{equation*}
+Take any strictly positive density matrix \(\mu\) of m qubits. In an
+eigenbasis write its eigenvalues as \(\nu_i\). Put \(S\_k=|0\rangle
+\langle1|\) acting at site k, and assign to \((k,i,j)\) the probability
+\begin{equation*}
+ P_{kij}=\frac{\nu_i+\nu_j}{m}|(S_k)_{ij}|^2,\qquad
+ X_{ij}=\frac1p\log(\nu_i/\nu_j).
+\end{equation*}
+Indeed \(S_k^*S_k+S_k S_k^*=I\). Define
+\begin{equation*}
+ \begin{split}
+ F_p(x)&=\frac{(1-e^{-(1-p)x})(a-be^x)}{1+e^{px}},\\
+ A_p(\mu)&=\mathbb E_P F_p(X),\qquad
+ E(\mu)=m^{-1}D(\mu\Vert I/2^m).
+ \end{split}
+\end{equation*}
+The sums do not depend on choices inside degenerate eigenspaces.
+
+\textbf{Criterion.} \(R(T)>D\) holds if and only if there exist \(m,\mu,p\)
+as above with \(t(p)<T\) and
+\begin{equation*}
+ A_p(\mu)+\frac{v(p)}{p^2}\big(E(\mu)-e(\theta)\big)>0 .              \tag{T2}
+\end{equation*}
+Thus a strict improvement can always be obtained by a single change
+of basis, a wait, its inverse and a final free bath interval, allowing
+finite-duration approximations to the two basis changes. The basis may
+involve a larger register than the one in (T2).
+
+To prove necessity, for any driven state \(\rho\) on m qubits put
+\begin{equation*}
+ s(t,p)=-\frac1{mp}\log\!\big(2^{-m}\operatorname{Tr}(2^m\rho(t))^p\big),
+ \qquad \mu=\rho(t)^p/\operatorname{Tr}\rho(t)^p .
+\end{equation*}
+At \(p=0\) the continuous extension is
+\(D(I/2^m\Vert\rho(t))/m\). For a fixed finite drive the state remains
+positive with a uniform positive lower eigenvalue over the interval by
+(C5) of CRITICAL. Trace differentiation gives
+\begin{equation*}
+                       s_p=-E(\mu)/p^2,\qquad s_t=A_p(\mu).             \tag{T3}
+\end{equation*}
+In fact the Hamiltonian term vanishes in the trace, and a gain from j
+to i at unit rate contributes
+\(\nu_j(1-\exp(-(1-p)X_{ij}))/m\) to \(s_t\), including its loss.
+Pairing the two directions with their rates gives precisely \(F_p\).
+No differentiable eigenbasis is needed.
+
+Let \(p(u)=t^{-1}(T-u)\) for physical time \(u\in[0,T]\).
+Along this curve \(p'=-v(p)\). The derivative of s for the stationary
+Gibbs product is \(v(p)e(\theta)/p^2\). The two curves of s have
+the same initial value. If (T2) fails for every test, (T3) makes
+the driven curve no greater than the stationary one. Integrate first
+away from the endpoints and use continuity there. This proves
+\(R(T)=D\).
+
+\subsection{2. Realizing a violating test}
+
+Fix a witness to (T2). Add a second group of ordinary single qubits
+with ordering parameter \(s_2>0\). For a small fraction \(\alpha>0\)
+of sites in blocks of type \(\mu\), choose \(s_2\) by
+\begin{equation*}
+        \alpha E(\mu)+(1-\alpha)e(s_2)=e(\theta).
+\end{equation*}
+This is smooth near \(\alpha=0\), with \(s_2(0)=\theta\).
+Since \(e'(s)=s q_s(1-q_s)\) and
+\begin{equation*}
+ \left.\frac{d}{ds} F_p(s/p)\right|_{s=\theta}
+       =-\frac{(a+b)(q_\theta-q_\beta)}p
+       =-\frac{v(p)}{p^2}e'(\theta),
+\end{equation*}
+the derivative at zero of
+\begin{equation*}
+     \alpha A_p(\mu)+(1-\alpha)F_p(s_2/p)
+\end{equation*}
+is exactly (T2). Fix \(\alpha\) so this average is strictly positive.
+
+We give the details of the passage to registers to allow arbitrary
+eigenbases, including entangled ones. This uses the rank ordering
+argument of STRICT. Use n sites,
+\(\lfloor n\alpha/m\rfloor\) complete m-blocks and single sites for
+the rest. A symbol i on a block is the corresponding eigenvector of
+\(\mu\), with cost \(c_i=-\log\nu_i\). A single site uses symbols
+\(0,1\) with costs \(0,s_2\). A word x is a tensor product of these
+vectors. Call its total cost \(C_n(x)\). Order the computational
+basis by increasing Hamming weight N and map it unitarily onto these
+words by increasing \(C_n\). Break ties arbitrarily. Write \(N_n(x)\)
+for the Hamming weight of the preimage of x.
+
+At equilibrium apply this unitary, wait a short fixed \(\delta>0\),
+apply the inverse and then wait \(t(p)\). Take any spare time before
+these operations. In the word basis the diagonal-to-diagonal
+transition probabilities during the short wait form a product of
+finite stochastic matrices, one per block and per single site.
+The density entering this wait is diagonal in the word basis.
+Off-diagonal entries after the wait make no contribution to the final
+diagonal after undoing the unitary and applying the free bath. This
+uses the resolved amplitude-damping qubit generator in the physical
+computational basis during the final interval.
+
+Let \(M_\delta\) be the final moment of \(\exp(\beta N)\), and \(M_0\)
+its equilibrium value. By detailed balance the pullback of the
+equilibrium law tilted by this weight through the final wait has
+one-site excitation \(q_\theta\). Hence, writing \(Y\) for the random
+output word of the short wait given input x,
+\begin{equation*}
+ \frac{M_\delta}{M_0}
+ =\sum_x\frac{e^{-\theta N_n(x)}}{(1+e^{-\theta})^n}
+       \mathbb E_x e^{(\beta-\theta)(N_n(Y)-N_n(x))}.                 \tag{T4}
+\end{equation*}
+
+To see how ranks enter (T4), write r for a probability vector of block
+frequencies and y for the frequency of ones on the single sites. The
+limiting cost and entropy per site of a type are
+\begin{equation*}
+ u=\frac{\alpha}{m}\sum_i r_i c_i+(1-\alpha)s_2 y,\qquad
+ H=\frac{\alpha}{m}h(r)+(1-\alpha) h(y),
+\end{equation*}
+using Shannon entropy for the vector r. Let \(G(u)\) be the maximum H
+at that cost. At interior u the unique maximizer is proportional to
+\(e^{-\xi c_i}\) on blocks and has \(y=q_{\xi s_2}\), with
+\(G'(u)=\xi\). The parameter-to-cost derivative is strictly negative,
+since the single sites have two distinct costs and positive proportion.
+For an endpoint the continuous maximum still applies. Define
+\(h(z(u))=G(u)\), using \(z\le1/2\) below the uniform-mean cost
+and \(z\ge1/2\) above it. If extremal costs have ties, their level
+may have positive entropy. In this case rank approximation at the
+exact endpoint needs care. We remove that issue below.
+
+One can perturb \(\mu\) to have distinct eigenvalues without losing
+(T2), by continuity at positive matrices. Use this perturbed test
+from the start, recomputing \(\alpha,s_2\). Both extremal symbols
+are then unique. Uniformly over all words,
+\begin{equation*}
+               N_n(x)/n=z(C_n(x)/n)+o(1),                            \tag{T5}
+\end{equation*}
+with z extended continuously by constants beyond the limiting range
+to allow rounding. Indeed there are polynomially many types and
+their sizes have log divided by n equal to H up to \(o(1)\) uniformly.
+For any sequence of costs below the uniform mean with interior limit u,
+the ascending rank has exponential rate \(G(u)\). Bound it above by
+the total count below or at that cost and below by types approaching
+the maximizer from strictly smaller limiting costs. Use descending
+ranks on the upper side. At the mean both rates are \(\log2\).
+At an extreme, the corresponding small rank has exponential rate zero
+by uniqueness of the extremal symbols. Comparison with the binomial
+ranks proves (T5) by compactness, including the arbitrary tie choices.
+
+Let \(u_*\) correspond to \(\xi=1\), i.e. to \(r_i=\nu_i,\ y=q_{s_2}\).
+By entropy matching \(z(u_*)=q_\theta\) and \(z'(u_*)=1/\theta\).
+The log probability per site of a type under the weights of (T4) is
+\begin{equation*}
+                H-\theta z(u)-\log(1+e^{-\theta})+o(1).
+\end{equation*}
+The continuous main term is nonpositive by \(H\le h(z(u))\).
+Its only zero is the indicated type, by uniqueness of the entropy
+maximizer and the binary Gibbs variational inequality.
+
+Let L count changed symbols, treating a whole block as one symbol.
+Within a sufficiently small fixed neighborhood of this type and for
+\(L\le\zeta n\), uniform differentiability near \(u_*\) gives for any
+fixed small \(\eta>0\)
+\begin{equation*}
+ (\beta-\theta)(N_n(Y)-N_n(x))
+ \le (1/p-1)(C_n(Y)-C_n(x))+\eta L+o(n).
+\end{equation*}
+The maximum change of a cost per symbol is fixed. The exponential
+moment of the two displayed explicit terms on the right factors.
+For a block initially in symbol i the coefficient of \(\delta\)
+in its log is
+\begin{equation*}
+ \sum_{j\ne i}\sum_{k=1}^m
+  \big(a|(S_k)_{ji}|^2+b|(S_k)_{ij}|^2\big)
+            \big(e^{(1/p-1)(c_j-c_i)+\eta}-1\big).
+\end{equation*}
+The Hamiltonian makes no diagonal first-order contribution.
+At the indicated type and \(\eta=0\), summing over the two species
+and dividing by n gives in the limit
+\(-\alpha A_p(\mu)-(1-\alpha)F_p(s_2/p)<0\).
+The negative sign persists on a small neighborhood with \(\eta>0\).
+The per-site remainder is \(O(\delta^2+1/n)\), since the blocks are
+fixed. This part of (T4) consequently decays exponentially.
+
+Outside the neighborhood the type mass has a strictly negative
+exponential rate. For \(L\le\zeta n\) the weight consumes at most half
+that rate by uniform continuity in (T5) after reducing \(\zeta\).
+The probability of \(L>\zeta n\) is at most \(2^n(C\delta)^{\zeta n}\)
+by independence and bounded first derivatives per block. Its weight
+is at most \(e^{(\beta-\theta)n}\). Thus for small fixed \(\delta\)
+with \(\delta+t(p)<T\), the log of (T4) divided by n has negative
+limit superior.
+
+Finally Jensen's inequality applied to the diagonal of the terminal
+state under the uniform law bounds the reverse relative entropy of
+that diagonal below by \(\beta n/2-\log M_\delta\).
+This equals nD at equilibrium. Dephasing can only decrease the reverse
+relative entropy, either by concavity of the log determinant or by
+Hadamard's inequality. Thus the full state attains a strict improvement
+for some finite n. Fix that n, and implement the two unitaries with
+Hermitian logarithms in sufficiently short positive durations within
+the unused time. The local baths remain on. Continuity of the terminal
+positive definite state and its log determinant preserves the strict
+improvement. This proves sufficiency of (T2).
+
+\subsection{3. Why the elementary slope bound is strict}
+
+Take \(M=(2^m\mu)^{1/2}\) and normalized matrix norms. By (E1) of
+ENTROPY and \(f(v)\le2v\),
+\begin{equation*}
+ E(\mu)\le\frac2m\sum_k\|[S_k,M]\|_2^2
+                =2\mathbb E_P[1-\operatorname{sech}(pX/2)] .        \tag{T6}
+\end{equation*}
+Indeed at each site expand M in the Pauli basis. The squared commutator
+counts both transverse coefficients once and the longitudinal one
+twice. The formula on the right follows in the eigenbasis of \(\mu\).
+
+On the path \(p(u)=w(T-u)\), with \(w>0\) small, (T3) and (T6) give
+\begin{equation*}
+ \frac{d}{du}s(u,p(u))
+ \le\sup_{x\in\mathbb R}\left[
+ F_{p(u)}(x)+2w\frac{1-\operatorname{sech}(p(u)x/2)}{p(u)^2}\right].
+\end{equation*}
+At p zero interpret the second term as \(wx^2/4\).
+Uniformly for \(0\le p\le wT\) this supremum is at most
+\begin{equation*}
+                 c+w\beta^2/16+O_T(w^2),\qquad
+                 c=(a+b)/2-\sqrt{ab}.
+\end{equation*}
+Indeed for \(0\le p\le1/2\), \(F_p\) tends uniformly to minus infinity
+at least exponentially in \(|x|\), while the added term is at most
+\(wx^2/4\) by integrating the derivative of \(1-\operatorname{sech}\).
+On any fixed compact set outside \([0,\beta]\), \(F_p\le0\).
+On \([0,\beta]\) numerator and denominator give \(F_p(x)\le F_0(x)\).
+Now
+\begin{equation*}
+ F_0(x)=c-\sqrt{ab}\big(\cosh(x-\beta/2)-1\big)
+       \le c-\tfrac12\sqrt{ab}\,(x-\beta/2)^2 .
+\end{equation*}
+Adding \(wx^2/4\) and maximizing the quadratic proves the stated bound.
+
+At the starting point the stationary product gives
+\begin{equation*}
+ s(0,wT)=D-\frac{\log\cosh(wT\beta/2)}{wT}
+         =D-wT\beta^2/8+O_T(w^3).
+\end{equation*}
+Integrating and taking the supremum over all sizes and drives gives
+\begin{equation*}
+                  R(T)\le D+cT-wT\beta^2/16+O_T(w^2).
+\end{equation*}
+The error is uniform because the scalar inequality was uniform.
+A sufficiently small fixed w proves (T1).
+\end{document}
